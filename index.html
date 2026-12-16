@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#040814">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>RAJ OWNER OS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2268%%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2258%22 font-weight=%22900%22>👑</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <link rel="stylesheet" href="css/os-4d.css">
+</head>
+<body>
+
+  <!-- 4D KINETIC AMBIENT STAGE -->
+  <div class="bg-4d-stage" aria-hidden="true">
+    <div class="bg-4d-orb orb-1"></div>
+    <div class="bg-4d-orb orb-2"></div>
+    <div class="bg-4d-orb orb-3"></div>
+    <div class="bg-4d-grid"></div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="osToastStack" class="fixed top-4 right-4 z-[999] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- CLEAN DESKTOP (DATE/TIME + 2 LIVE STATS + AUTO-FOLDERS) -->
+  <main id="slideViewport">
+    <div id="osDesktopHost"></div>
+  </main>
+
+  <!-- FULL-SCREEN MODULE SLIDE OVERLAY HOST -->
+  <div id="slideOverlayHost"></div>
+
+  <!-- SHARED 2-STEP CRITICAL CONFIRM GATE (USED BY UPCOMING MODULES) -->
+  <div id="osConfirmGate" class="gate-backdrop">
+    <div class="card-3d max-w-sm w-full space-y-3.5 text-center border-rose-500/50">
+      <div class="text-4xl">🛡️</div>
+      <h3 id="cfTitle" class="font-black text-base text-white m-0">Confirm Action</h3>
+      <p id="cfMsg" class="text-xs text-slate-300 font-semibold leading-relaxed m-0"></p>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="OwnerUI.closeConfirm()" class="btn-3d b-slate flex-1 py-2.5">Cancel</button>
+        <button id="cfOkBtn" onclick="OwnerUI.execConfirm()" class="btn-3d b-rose flex-1 py-2.5">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE KERNEL -->
+  <script src="core/config.js"></script>
+  <script src="core/crypto-api.js"></script>
+  <script src="core/ui-kit.js"></script>
+  <script src="core/slide-router.js"></script>
+  <script src="core/os-kernel.js"></script>
+  <script src="core/desktop-home.js"></script>
+
+  <!-- BOOT CLEAN DASHBOARD + DIRECT /health STATS + AUTO-LOAD MODULES -->
+  <script>
+    (async function bootRajOwnerOS() {
+      window.DesktopHome.renderDesktopShell();
+      await Promise.all([
+        window.OwnerOS.bootManifest(),
+        window.OwnerAPI.fetchLiveStats()
+      ]);
+    })();
+  </script>
+</body>
+</html>
