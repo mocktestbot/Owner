@@ -1,0 +1,8 @@
+{
+  "name": "RAJ Owner OS",
+  "short_name": "Owner OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040814",
+  "theme_color": "#040814"
+}
