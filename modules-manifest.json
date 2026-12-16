@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "note": "Drop any new module JS into modules/ and add its path below — its 3D/4D Folder will appear automatically on the Dashboard!",
+  "modules": [
+    "modules/mod-coachings.js",
+    "modules/mod-server-studio.js"
+  ]
+}
