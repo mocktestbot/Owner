@@ -1,0 +1,468 @@
+/* =========================================================================
+   RAJ OWNER OS — 60 FPS BUTTER-SMOOTH 3D / 4D DUAL-LAYOUT CSS
+   Zero-Lag Optimization:
+   - Removed blur(72px) animated orbs, animated background-position grid,
+     and mobile backdrop-filter blur (which caused severe Android FPS drops).
+   - Preserves crisp 3D beveled lips, folder tabs, gloss & PC spatial depth!
+   ========================================================================= */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg-deep: #040814;
+  --text-hi: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text-hi);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== STATIC ZERO-COST 4D DEPTH STAGE ==================== */
+.bg-4d-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(37, 99, 235, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(124, 58, 237, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 55% 42%, rgba(6, 182, 212, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #09132b 0%, #050b1b 55%, #030712 100%);
+}
+
+/* Disable heavy orb/grid animations permanently for locked 60 FPS */
+.bg-4d-orb { display: none; }
+.bg-4d-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.7;
+}
+
+body.mode-2d .bg-4d-grid { display: none !important; }
+body.mode-2d .clock-4d-card,
+body.mode-2d .folder-4d,
+body.mode-2d .btn-3d,
+body.mode-2d .card-3d {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  transform: none !important;
+  transition: none !important;
+}
+body.mode-2d .folder-4d::before,
+body.mode-2d .folder-4d::after { display: none !important; }
+
+/* ==================== PRIMARY VIEWPORT ==================== */
+#slideViewport {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.os-desktop-stage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 18px 48px;
+}
+
+.os-shell-width {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ==================== 4D LIVE DATE & TIME HERO ==================== */
+.clock-4d-wrap {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.clock-4d-card {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(155deg, #1b2f5c 0%, #0d1936 58%, #081126 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.3);
+  box-shadow:
+    0 9px 0 #040915,
+    0 16px 28px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 0 rgba(224, 242, 254, 0.28);
+  overflow: hidden;
+  transition: transform 0.14s ease-out;
+}
+
+.clock-4d-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 32px;
+}
+
+.clock-time-digits {
+  font-size: 62px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #bae6fd 58%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #0a142a;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  font-size: 13px;
+  font-weight: 900;
+  color: #7dd3fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date-block {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.clock-day-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.26);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  color: #e0f2fe;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.clock-date-main {
+  font-size: 25px;
+  font-weight: 900;
+  color: #f8fafc;
+  letter-spacing: -0.4px;
+}
+
+.clock-meta-sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clock-orbital-ring {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.clock-orbital-ring svg {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+.clock-orbital-ring .ring-sec-num {
+  position: absolute;
+  font-size: 17px;
+  font-weight: 900;
+  color: #e0f2fe;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 3D FOLDER GRID (MAIN OS & SUB-FOLDERS) ==================== */
+.folders-grid-4d {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 20px;
+  padding-top: 10px;
+}
+
+.folder-4d {
+  position: relative;
+  border-radius: 22px;
+  padding: 20px 14px 16px;
+  background: linear-gradient(175deg, #1b2f5b 0%, #0e1a36 100%);
+  border: 1.5px solid rgba(96, 165, 250, 0.34);
+  box-shadow:
+    0 7px 0 #040915,
+    0 12px 22px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 0 rgba(224, 242, 254, 0.24);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+  user-select: none;
+  transition: transform 0.1s ease-out, border-color 0.12s ease;
+}
+
+.folder-4d::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  width: 50px;
+  height: 9px;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(180deg, #3b63ad, #254074);
+  border: 1.5px solid rgba(147, 197, 253, 0.4);
+  border-bottom: 0;
+}
+
+.folder-4d:hover {
+  border-color: #7dd3fc;
+}
+
+.folder-4d:active,
+.folder-4d.pressed-3d {
+  transform: translate3d(0, 5px, 0) scale(0.985) !important;
+  box-shadow: 0 2px 0 #040915, 0 4px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.folder-badge-4d {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #075985;
+  z-index: 3;
+}
+
+.folder-badge-4d.warn {
+  background: linear-gradient(180deg, #fb7185, #e11d48);
+  box-shadow: 0 2px 0 #881337;
+}
+.folder-badge-4d.ok {
+  background: linear-gradient(180deg, #34d399, #059669);
+  box-shadow: 0 2px 0 #065f46;
+}
+
+.ico-4d {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+}
+.g-blue   { background: linear-gradient(180deg, #60a5fa, #2563eb); box-shadow: 0 5px 0 #1d4ed8, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+.g-indigo { background: linear-gradient(180deg, #818cf8, #4f46e5); box-shadow: 0 5px 0 #3730a3, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+.g-green  { background: linear-gradient(180deg, #34d399, #059669); box-shadow: 0 5px 0 #047857, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+.g-amber  { background: linear-gradient(180deg, #fbbf24, #d97706); box-shadow: 0 5px 0 #b45309, inset 0 1.5px 0 rgba(255,255,255,0.5); }
+.g-cyan   { background: linear-gradient(180deg, #22d3ee, #0891b2); box-shadow: 0 5px 0 #0e7490, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+.g-rose   { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 5px 0 #be123c, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+.g-purple { background: linear-gradient(180deg, #c084fc, #9333ea); box-shadow: 0 5px 0 #7e22ce, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+.g-teal   { background: linear-gradient(180deg, #2dd4bf, #0d9488); box-shadow: 0 5px 0 #0f766e, inset 0 1.5px 0 rgba(255,255,255,0.45); }
+
+/* ==================== FULL-SCREEN SLIDES ==================== */
+.fs-slide {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: linear-gradient(180deg, #0b1633 0%, #060d20 55%, #030712 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fs-slide.slide-animate {
+  animation: slideEnter 0.14s ease-out;
+}
+@keyframes slideEnter {
+  from { opacity: 0.7; transform: translate3d(16px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.fs-slide-header {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #192d57 0%, #0f1c38 100%);
+  border-bottom: 1.5px solid rgba(125, 211, 252, 0.25);
+  box-shadow: 0 4px 0 #040915;
+  padding: 11px 14px;
+}
+
+.fs-slide-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 14px 48px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.fs-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ==================== SHARED 3D CARDS, BUTTONS & INPUTS ==================== */
+.card-3d {
+  background: linear-gradient(180deg, #16264a 0%, #0c162e 100%);
+  border: 1.5px solid rgba(96, 165, 250, 0.26);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 5px 0 #040915, inset 0 1px 0 rgba(224, 242, 254, 0.16);
+}
+
+.row-3d {
+  background: #0d1832;
+  border: 1.5px solid #22365e;
+  border-radius: 15px;
+  padding: 11px 13px;
+  box-shadow: 0 3px 0 #040915;
+}
+
+.guide-box {
+  background: rgba(14, 165, 233, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 16px;
+  padding: 11px 13px;
+}
+
+.btn-3d {
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 13px;
+  padding: 8px 13px;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease-out;
+  user-select: none;
+}
+.btn-3d:active, .btn-3d.pressed-3d { transform: translate3d(0, 3px, 0) !important; }
+.b-blue   { background: linear-gradient(180deg, #3b93ff, #2563eb); box-shadow: 0 4px 0 #153694; }
+.b-green  { background: linear-gradient(180deg, #10b981, #059669); box-shadow: 0 4px 0 #065f46; }
+.b-amber  { background: linear-gradient(180deg, #fcd34d, #f59e0b); color: #0f172a; box-shadow: 0 4px 0 #92400e; }
+.b-rose   { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 4px 0 #881337; }
+.b-purple { background: linear-gradient(180deg, #a78bfa, #7c3aed); box-shadow: 0 4px 0 #4c1d95; }
+.b-cyan   { background: linear-gradient(180deg, #38bdf8, #0284c7); box-shadow: 0 4px 0 #075985; }
+.b-slate  { background: linear-gradient(180deg, #475569, #1e293b); box-shadow: 0 4px 0 #090e1a; }
+
+.inp-3d {
+  width: 100%;
+  background: #071022;
+  border: 1.5px solid #2b4372;
+  color: #f8fafc;
+  border-radius: 13px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+.inp-3d:focus { border-color: #38bdf8; }
+
+.sw-3d {
+  width: 48px; height: 26px; border-radius: 999px;
+  background: #1e293b; border: 1.5px solid #334155;
+  position: relative; cursor: pointer; transition: background 0.14s ease; flex-shrink: 0;
+}
+.sw-3d.on { background: #059669; border-color: #6ee7b7; }
+.sw-3d::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: #f8fafc;
+  transition: transform 0.14s ease-out;
+}
+.sw-3d.on::after { transform: translate3d(22px, 0, 0); }
+
+.chip-3d {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #0c1730;
+  border: 1.5px solid #274070;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #040915;
+}
+.chip-3d.active {
+  background: linear-gradient(180deg, #3b93ff, #2563eb);
+  color: #fff;
+  border-color: rgba(191, 219, 254, 0.45);
+  box-shadow: 0 3px 0 #153694;
+}
+
+.gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(2, 6, 23, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.gate-backdrop.show { display: flex; }
+
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #34d399; display: inline-block;
+}
+
+/* ==================== DEDICATED MOBILE LAYOUT (< 900px) ==================== */
+@media (max-width: 899px) {
+  .os-desktop-stage { padding: 14px 12px 34px; }
+  .clock-4d-wrap { margin-bottom: 14px; }
+  .clock-4d-card { border-radius: 24px; box-shadow: 0 7px 0 #040915; }
+  .clock-4d-inner { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 18px 16px; }
+  .clock-orbital-ring { display: none; }
+  .clock-time-digits { font-size: 44px; letter-spacing: -1.5px; }
+  .clock-date-block { align-items: center; text-align: center; gap: 4px; }
+  .clock-date-main { font-size: 17px; }
+  .clock-meta-sub { justify-content: center; font-size: 11px; }
+
+  .folders-grid-4d { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; padding-top: 8px; }
+  .folder-4d { border-radius: 19px; padding: 15px 10px 13px; gap: 7px; box-shadow: 0 6px 0 #040915; }
+  .folder-4d::before { width: 40px; height: 7px; top: -7px; left: 15px; }
+  .ico-4d { width: 50px; height: 50px; border-radius: 15px; font-size: 24px; }
+}
+
+@media (min-width: 430px) and (max-width: 899px) {
+  .folders-grid-4d { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
